@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { TaskService } from './TaskService/task.service';
+import { Observable, map } from 'rxjs';
+import { TaskFormComponent } from './task-form/task-form';
+import { TaskListComponent } from './task-list/task-list';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [ TaskListComponent, TaskFormComponent, AsyncPipe],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css'],
 })
-export class App {
-  protected readonly title = signal('APPDEV1_MG_TASK_MANAGER');
+export class AppComponent {
+  totalTasks$: Observable<number>;
+
+  constructor(private taskService: TaskService) {
+    this.totalTasks$ = this.taskService.getTasks().pipe(map((tasks: any[]) => tasks.length));
+  }
 }
+
+export { AppComponent as App };

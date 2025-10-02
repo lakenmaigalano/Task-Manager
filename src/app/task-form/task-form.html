@@ -1,0 +1,14 @@
+<div class="task-form justify-content-center d-flex flex-column align-items-center mb-4">
+  <input 
+    type="text" 
+    [(ngModel)]="taskName" 
+    placeholder="Enter a new task"
+    class="form-control"
+  />
+  <button 
+    (click)="addTask()" 
+    class="btn btn-primary justify-content-center mt-3 item-center"
+  >
+    Add Task
+  </button>
+</div>

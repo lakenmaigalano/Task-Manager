@@ -1,0 +1,17 @@
+<h2 class="text-center mb-4">Task List</h2>
+
+<ng-container *ngIf="tasks$ | async as tasks">
+  <ul class="list-group">
+    <li *ngFor="let task of tasks" class="list-group-item d-flex align-items-center justify-content-start p-3">
+      <input 
+        type="checkbox" 
+        [checked]="task.isCompleted" 
+        (change)="toggleCompletion(task)" 
+        class="form-check-input me-3"
+      >
+      <span [ngClass]="{'text-decoration-line-through text-muted': task.isCompleted}" class="task-name">
+        {{ task.name }}
+      </span>
+    </li>
+  </ul>
+</ng-container>

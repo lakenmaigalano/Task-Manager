@@ -1,0 +1,47 @@
+.task-list {
+    margin-bottom: 2rem;
+  }
+  
+  .task-list h3 {
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .no-tasks {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 2rem;
+  }
+  
+  .task-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .task-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  
+  .task-label:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .task-checkbox {
+    margin: 0;
+  }
+  
+  .task-title {
+    flex: 1;
+  }
+  
+  .completed .task-title {
+    text-decoration: line-through;
+    color: #888;
+  }
